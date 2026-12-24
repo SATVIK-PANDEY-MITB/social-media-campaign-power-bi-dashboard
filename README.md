@@ -90,9 +90,25 @@ The other 382 rows have no campaign IDs, which shifts their values into the wron
 
 1. **The 30-34 group converts best.** It has the most approved conversions (328 of 585) and the lowest CPA of any age group, at $23.45.
 2. **More clicks do not mean more conversions.** The 45-49 group has the highest CTR but also the highest CPA, at $53.13.
-3. **Male audiences bring volume, female audiences cost less per result.** Men account for 86% of clicks and 82% of approved conversions, but CPA is $23.56 for women and $35.70 for men.
+3. **Male audiences bring most of the volume in the dashboard**, with 86% of clicks and 82% of approved conversions. CPA is lower for women ($23.56) than for men ($35.70) here, but this reverses when all 1,143 rows are included (see [Full-data check](#full-data-check)).
 4. **Campaign 1178 is the largest, not the most efficient.** It took 84% of the spend and produced 65% of approved conversions, with the highest CPA of the three campaigns.
 5. **Campaign 936 combines useful volume with a low CPA**, with 183 approved conversions at $15.81 each. Campaign 916 is cheaper still, but on only $149.71 of spend.
+
+### Full-data check
+
+`data_corrected.csv` moves the values in the 382 shifted rows back to their proper columns. Using all 1,143 rows gives:
+
+| Segment | Spend | Approved conversions | CTR | CPA |
+|---|---:|---:|---:|---:|
+| All rows | $58,705.23 | 1,079 | 0.0179% | $54.41 |
+| 30-34 | $15,252.40 | 494 | 0.0139% | $30.88 |
+| 35-39 | $11,112.43 | 207 | 0.0168% | $53.68 |
+| 40-44 | $11,589.73 | 170 | 0.0195% | $68.17 |
+| 45-49 | $20,750.67 | 208 | 0.0217% | $99.76 |
+| M | $24,202.61 | 584 | 0.0145% | $41.44 |
+| F | $34,502.62 | 495 | 0.0208% | $69.70 |
+
+The age findings hold: 30-34 still has the lowest CPA and 45-49 the highest. The gender finding does not. Campaigns cannot be compared this way because the corrected rows have no campaign ID.
 
 ---
 
@@ -100,7 +116,8 @@ The other 382 rows have no campaign IDs, which shifts their values into the wron
 
 These are ideas to test, not proven outcomes:
 - Protect the budget for the 30-34 audience, which has the lowest CPA by age.
-- Test a higher budget for female audiences and campaign 936, and check whether their CPA stays low as spend grows.
+- Test a higher budget for campaign 936, and check whether its CPA stays low as spend grows.
+- Avoid shifting budget by gender based on the dashboard alone, because the result changes with the full data.
 - Review campaign 1178, where most of the money goes at the highest cost per approved conversion.
 - Look at what happens after the click for the 45-49 group, which clicks often but converts at a high cost.
 
@@ -144,6 +161,7 @@ The CTR card shows 0.01 because the value, 0.0149%, is rounded to two decimals.
 social-media-campaign-power-bi-dashboard/
 ├── README.md
 ├── data.csv
+├── data_corrected.csv
 ├── SOCIAL MEDIA CAMPAIGN PERFORMANCE DASHBOARD.pbix
 └── SOCIAL MEDIA CAMPAIGN PERFORMANCE DASHBOARD SCREENSHOT.png
 ```
@@ -189,7 +207,7 @@ Dates in the CSV use the day/month/year format (`DD/MM/YYYY`). If you get date e
 
 ## Limitations
 
-- **The dashboard covers only part of the ad spend.** If the values in the 382 excluded rows are moved back to their proper columns, those rows hold about $39,085 of spend and 494 approved conversions, compared with $19,620 and 585 in the dashboard. Including them could change the insights above.
+- **The dashboard covers only part of the ad spend.** If the values in the 382 excluded rows are moved back to their proper columns, those rows hold about $39,085 of spend and 494 approved conversions, compared with $19,620 and 585 in the dashboard. The corrected data is in `data_corrected.csv`, but the dashboard still uses `data.csv`.
 - **The ROI measure is not a financial return.** The dataset has no revenue, so the measure compares the number of approved conversions with the amount spent, as if each conversion were worth $1. Its value of -0.97 should not be read as a 97% loss. CPA is the better guide to efficiency here.
 - The data covers only 14 days, so it cannot show long-term trends.
 - The interest columns contain numeric codes, and the repository has no key explaining them.
