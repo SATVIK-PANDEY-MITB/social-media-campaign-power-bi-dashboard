@@ -1,17 +1,17 @@
-﻿# Social Media Campaign Performance Dashboard
+# Social Media Campaign Performance Dashboard
 
-A Power BI analytics project designed to evaluate advertising efficiency, audience quality, and conversion performance across multiple social-media campaigns.
+A Power BI project that evaluates ad spend, clicks, and approved conversions across three social media campaigns, by age group, gender, and interest.
+
+![Power BI social media campaign dashboard showing spend, clicks, CTR, CPC and ROI cards, filters, and charts by gender, age, interest and campaign](SOCIAL%20MEDIA%20CAMPAIGN%20PERFORMANCE%20DASHBOARD%20SCREENSHOT.png)
 
 ## Overview
 
-This project analyzes a campaign dataset containing 1,143 ad records and measures how marketing spend translates into impressions, clicks, conversions, and approved outcomes. The dashboard was built to help marketing teams understand which age groups, genders, and campaign segments are generating the strongest engagement and business value.
-
-The result is a decision-support dashboard focused on:
+This project measures how marketing spend turns into impressions, clicks, and approved conversions. It focuses on:
 - spend efficiency
 - click-through performance
-- conversion quality
-- audience segment optimization
-- campaign-level performance comparison
+- conversion results
+- audience segment comparison
+- campaign-level comparison
 
 ---
 
@@ -19,85 +19,42 @@ The result is a decision-support dashboard focused on:
 
 The core objective is to answer a practical business question:
 
-How effectively is the ad budget converting impressions into clicks and approved conversions, and which audience segments show the strongest return?
-
-This project helps identify:
-- underperforming campaigns
-- high-value customer segments
-- expensive acquisition patterns
-- optimization opportunities for future media planning
+**How effectively does the ad budget turn impressions into clicks and approved conversions, and which audiences and campaigns do it at the lowest cost?**
 
 ---
 
 ## Dataset Summary
 
-The dashboard uses the file `data.csv`, which contains campaign-level marketing data with fields such as:
-- `ad_id`
-- `campaign_id`
-- `fb_campaign_id`
-- `age`
-- `gender`
-- `interest1`, `interest2`, `interest3`
-- `impressions`
-- `clicks`
-- `spent`
-- `total_conversion`
-- `approved_conversion`
+The dashboard uses `data.csv`, where each row is one ad.
 
-### Dataset size
-- 1,143 rows
-- 13 columns
+| Item | Value |
+|---|---:|
+| Rows in the CSV | 1,143 |
+| Rows used in the dashboard | 761 |
+| Columns | 15 |
+| Reporting dates | 17 to 30 August 2017 |
+| Campaigns | 916, 936, 1178 |
+
+The columns are:
+- **Ad and campaign:** `ad_id`, `campaign_id`, `fb_campaign_id`
+- **Dates:** `reporting_start`, `reporting_end`
+- **Audience:** `age`, `gender`, `interest1`, `interest2`, `interest3`
+- **Results:** `impressions`, `clicks`, `spent`, `total_conversion`, `approved_conversion`
+
+The other 382 rows have no campaign IDs, which shifts their values into the wrong columns. Power Query filters them out, so **every figure below covers the same 761 rows as the dashboard**. See [Limitations](#limitations) for what this leaves out.
 
 ### Campaign performance at a glance
 
-| Metric | Value |
-|---|---:|
-| Total impressions | 78,552,672 |
-| Total clicks | 13,293 |
-| Total spend | $20,114.24 |
-| Total conversions | 1,645 |
-| Approved conversions | 585 |
-| Click-through rate (CTR) | 1.69% |
-| Cost per click (CPC) | $1.51 |
-| Cost per approved action (CPA) | $34.38 |
-
-### Formula highlights
-- CTR = Clicks / Impressions = 13,293 / 78,552,672 = 1.69%
-- CPC = Spend / Clicks = $20,114.24 / 13,293 = $1.51
-- CPA = Spend / Approved Conversion = $20,114.24 / 585 = $34.38
-
----
-
-## Key Insights from the Data
-
-### 1. Audience quality is concentrated in a few segments
-- The strongest age segment is `30-34`, with 4,433 clicks and 328 approved conversions.
-- This demographic alone contributes a major share of overall conversion opportunity.
-- `35-39` is the second-largest segment, with 3,005 clicks and 129 approved conversions.
-
-### 2. Male audience dominates performance volume
-| Gender | Clicks | Spend | Approved conversions |
-|---|---:|---:|---:|
-| M | 9,989 | $17,170.03 | 481 |
-| F | 1,685 | $2,450.21 | 104 |
-
-- Male traffic accounts for roughly 75% of all clicks and 82% of approved conversions.
-- This suggests that targeting strategy is skewed toward male segments and may have a higher acquisition efficiency for this dataset.
-
-### 3. Campaign-level concentration is very high
-| Campaign ID | Clicks | Spend | Approved conversions |
-|---|---:|---:|---:|
-| 1178 | 9,577 | $16,577.16 | 378 |
-| 936 | 1,984 | $2,893.37 | 183 |
-| 916 | 113 | $149.71 | 24 |
-
-- Campaign `1178` drives the majority of performance: 72.1% of all clicks and 64.6% of approved conversions.
-- This indicates a strong campaign concentration and a clear opportunity to scale or optimize the highest-performing media source.
-
-### 4. Performance is efficient but not yet premium-scale
-- CTR is 1.69%, which is respectable for a broad digital campaign but still leaves room for optimization.
-- CPA of $34.38 is acceptable for campaign testing, but better audience targeting could reduce waste.
-- The dataset is best suited for budget reallocation toward high-converting segments rather than broad spend scaling.
+| Metric | Value | How it is calculated |
+|---|---:|---|
+| Total impressions | 78,513,588 | Sum of `impressions` |
+| Total clicks | 11,674 | Sum of `clicks` |
+| Total spend | $19,620.24 | Sum of `spent` |
+| Total conversions | 1,645 | Sum of `total_conversion` |
+| Approved conversions | 585 | Sum of `approved_conversion` |
+| Click-through rate (CTR) | 0.0149% | Clicks ÷ impressions |
+| Cost per click (CPC) | $1.68 | Spend ÷ clicks |
+| Cost per approved conversion (CPA) | $33.54 | Spend ÷ approved conversions |
 
 ---
 
@@ -105,95 +62,149 @@ The dashboard uses the file `data.csv`, which contains campaign-level marketing 
 
 ### Age segment comparison
 
-| Age Group | Clicks | Impressions | Spend | Approved Conversions |
-|---|---:|---:|---:|---:|
-| 30-34 | 4,433 | 35,678,593 | $7,693.22 | 328 |
-| 35-39 | 3,005 | 20,165,377 | $5,145.52 | 129 |
-| 40-44 | 2,660 | 15,881,589 | $4,337.63 | 82 |
-| 45-49 | 1,576 | 6,788,029 | $2,443.87 | 46 |
+| Age Group | Impressions | Clicks | Spend | Approved conversions | CTR | CPA |
+|---|---:|---:|---:|---:|---:|---:|
+| 30-34 | 35,678,593 | 4,433 | $7,693.22 | 328 | 0.0124% | $23.45 |
+| 35-39 | 20,165,377 | 3,005 | $5,145.52 | 129 | 0.0149% | $39.89 |
+| 40-44 | 15,881,589 | 2,660 | $4,337.63 | 82 | 0.0167% | $52.90 |
+| 45-49 | 6,788,029 | 1,576 | $2,443.87 | 46 | 0.0232% | $53.13 |
 
-### Interpretation
-- `30-34` is the most valuable demographic in terms of both volume and conversion count.
-- `35-39` is the second strongest segment and may offer stable acquisition value.
-- `45-49` has lower conversion volume but may still be relevant for quality targeting depending on campaign objective.
+### Gender comparison
+
+| Gender | Impressions | Clicks | Spend | Approved conversions | CTR | CPA |
+|---|---:|---:|---:|---:|---:|---:|
+| M | 72,026,301 | 9,989 | $17,170.03 | 481 | 0.0139% | $35.70 |
+| F | 6,487,287 | 1,685 | $2,450.21 | 104 | 0.0260% | $23.56 |
+
+### Campaign comparison
+
+| Campaign ID | Impressions | Clicks | Spend | Approved conversions | CTR | CPA |
+|---|---:|---:|---:|---:|---:|---:|
+| 1178 | 69,902,476 | 9,577 | $16,577.16 | 378 | 0.0137% | $43.85 |
+| 936 | 8,128,187 | 1,984 | $2,893.37 | 183 | 0.0244% | $15.81 |
+| 916 | 482,925 | 113 | $149.71 | 24 | 0.0234% | $6.24 |
+
+---
+
+## Key Insights from the Data
+
+1. **The 30-34 group converts best.** It has the most approved conversions (328 of 585) and the lowest CPA of any age group, at $23.45.
+2. **More clicks do not mean more conversions.** The 45-49 group has the highest CTR but also the highest CPA, at $53.13.
+3. **Male audiences bring volume, female audiences cost less per result.** Men account for 86% of clicks and 82% of approved conversions, but CPA is $23.56 for women and $35.70 for men.
+4. **Campaign 1178 is the largest, not the most efficient.** It took 84% of the spend and produced 65% of approved conversions, with the highest CPA of the three campaigns.
+5. **Campaign 936 combines useful volume with a low CPA**, with 183 approved conversions at $15.81 each. Campaign 916 is cheaper still, but on only $149.71 of spend.
 
 ---
 
 ## Business Implications
 
-This dashboard is useful for marketing decision-making because it transforms raw campaign data into measurable operational insights. The primary business takeaways are:
-- allocate more budget toward `30-34` and `35-39` audiences
-- increase focus on campaign `1178` and similar high-performing campaigns
-- refine targeting strategy for male-heavy performance segments
-- improve creative or landing-page strategy to increase conversion quality
+These are ideas to test, not proven outcomes:
+- Protect the budget for the 30-34 audience, which has the lowest CPA by age.
+- Test a higher budget for female audiences and campaign 936, and check whether their CPA stays low as spend grows.
+- Review campaign 1178, where most of the money goes at the highest cost per approved conversion.
+- Look at what happens after the click for the 45-49 group, which clicks often but converts at a high cost.
 
 ---
 
 ## Dashboard Features
 
-The Power BI dashboard includes:
-- KPI cards for spend, clicks, CTR, CPC, and CPA
-- audience performance by age group
-- gender-level engagement and spend comparison
-- campaign ranking by conversion impact
-- interest-based analysis for segmentation strategy
-- interactive filters by age, gender, campaign, and date range
+The report has one page with these visuals:
+
+| Visual | What it shows |
+|---|---|
+| KPI cards | Total spend, total clicks, CTR, CPC, and ROI |
+| Filters | One slicer with levels for age, gender, campaign, and month |
+| Total Spend & Total Clicks by Gender | Spend and clicks for men and women |
+| Campaign Reach vs Engagement Drop-off | A funnel from impressions to clicks to approved conversions |
+| Campaign Performance (Aug 2017) | Spend and clicks by month; the data has only one month |
+| ROI by Interests | The ROI measure by interest code |
+| ROI by Campaign_ID | The ROI measure by campaign |
+| CTR (%) by Age | Click-through rate by age group |
+| Total Spend, Approved_Conversions and Impressions by Campaign_ID | A bubble chart comparing the three campaigns |
+
+CPA is calculated in this README and is not shown on the dashboard.
+
+### DAX measures
+
+```dax
+Total Spend = SUM('data'[spent])
+Total Clicks = SUM('data'[clicks])
+CTR (%) = DIVIDE([Total Clicks], [Total Impressions], 0) * 100
+CPC = DIVIDE([Total Spend], [Total Clicks], 0)
+ROI = DIVIDE(SUM('data'[approved_conversion]) - [Total Spend], [Total Spend], 0)
+```
+
+The CTR card shows 0.01 because the value, 0.0149%, is rounded to two decimals.
 
 ---
 
 ## File Structure
 
 ```text
-Social-Media-Campaign-Performance-Dashboard-main/
+social-media-campaign-power-bi-dashboard/
+├── README.md
 ├── data.csv
 ├── SOCIAL MEDIA CAMPAIGN PERFORMANCE DASHBOARD.pbix
-├── SOCIAL MEDIA CAMPAIGN PERFORMANCE DASHBOARD SCREENSHOT.png
-├── README.md
-└── LICENSE (if present in some variants)
+└── SOCIAL MEDIA CAMPAIGN PERFORMANCE DASHBOARD SCREENSHOT.png
 ```
 
 ---
 
 ## How to Use
 
-1. Open the project folder.
-2. Ensure Power BI Desktop is installed.
-3. Open `SOCIAL MEDIA CAMPAIGN PERFORMANCE DASHBOARD.pbix`.
-4. Refresh data if needed using the included CSV dataset.
-5. Use the slicers and visuals to analyze:
-   - age-based performance
-   - gender-based spend and conversion patterns
-   - campaign contribution by volume and quality
-   - effectiveness of ad spend allocation
+### Open the dashboard
+
+1. Download the repository with **Code > Download ZIP** and extract it, or clone it:
+
+   ```bash
+   git clone https://github.com/SATVIK-PANDEY-MITB/social-media-campaign-power-bi-dashboard.git
+   ```
+
+2. Install [Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (Windows).
+3. Open `SOCIAL MEDIA CAMPAIGN PERFORMANCE DASHBOARD.pbix`. The data is stored inside the file, so you can view the report without connecting to the CSV.
+4. Use the **Filters** slicer to explore results by age, gender, and campaign.
+
+### Refresh the data
+
+The report points to the CSV's location on the author's computer, so set your own path before refreshing:
+
+1. Go to **Home > Transform data > Data source settings**.
+2. Select the CSV source and click **Change Source**.
+3. Browse to your copy of `data.csv`, then click **OK** and **Close**.
+4. Click **Apply changes** if prompted, or **Refresh**.
+
+Dates in the CSV use the day/month/year format (`DD/MM/YYYY`). If you get date errors, go to **File > Options and settings > Options > Current File > Regional Settings**, choose a day-first locale such as English (India) or English (United Kingdom), and refresh again.
 
 ---
 
 ## Tools and Technologies
 
-- Microsoft Power BI Desktop
-- CSV dataset processing
-- Data cleaning and KPI modeling
-- GitHub project documentation
+- Microsoft Power BI Desktop for the report and visuals
+- Power Query for data import, type changes, and filtering
+- DAX for the KPI measures
+- CSV as the data source
+- GitHub for repository hosting
+
+---
+
+## Limitations
+
+- **The dashboard covers only part of the ad spend.** If the values in the 382 excluded rows are moved back to their proper columns, those rows hold about $39,085 of spend and 494 approved conversions, compared with $19,620 and 585 in the dashboard. Including them could change the insights above.
+- **The ROI measure is not a financial return.** The dataset has no revenue, so the measure compares the number of approved conversions with the amount spent, as if each conversion were worth $1. Its value of -0.97 should not be read as a 97% loss. CPA is the better guide to efficiency here.
+- The data covers only 14 days, so it cannot show long-term trends.
+- The interest columns contain numeric codes, and the repository has no key explaining them.
+- The CSV does not state a currency; amounts are shown in dollars.
+- The original source and license of the dataset are not recorded in this repository.
 
 ---
 
 ## Conclusion
 
-This project demonstrates how a data-driven dashboard can convert large-scale marketing data into actionable business guidance. Based on the actual dataset, the campaign portfolio is working best in specific audience and campaign segments, especially among the `30-34` age group and campaign `1178`.
-
-The strongest opportunity is not necessarily more spending everywhere, but smarter budget allocation to the segments and campaigns already showing the highest conversion efficiency.
+The dashboard shows that the biggest segments are not always the most efficient ones. The 30-34 age group leads on both volume and cost, while campaign 1178 brings the most conversions at the highest cost each. The next step suggested by the data is testing how budget is split, rather than simply spending more.
 
 ---
 
-## Summary
+## Author
 
-The dashboard clearly shows that the campaign portfolio produces:
-- 78.55 million impressions
-- 13,293 clicks
-- 1,645 conversions
-- 585 approved conversions
-- 1.69% CTR
-- $1.51 CPC
-- $34.38 CPA
-
-These metrics make the project a strong example of technical marketing analytics and campaign performance reporting in a business intelligence context.
+**Satvik Pandey**  
+GitHub: [SATVIK-PANDEY-MITB](https://github.com/SATVIK-PANDEY-MITB)
