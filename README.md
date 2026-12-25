@@ -160,6 +160,7 @@ The CTR card shows 0.01 because the value, 0.0149%, is rounded to two decimals.
 ```text
 social-media-campaign-power-bi-dashboard/
 ├── README.md
+├── LICENSE
 ├── data.csv
 ├── data_corrected.csv
 ├── SOCIAL MEDIA CAMPAIGN PERFORMANCE DASHBOARD.pbix
@@ -219,6 +220,12 @@ Dates in the CSV use the day/month/year format (`DD/MM/YYYY`). If you get date e
 ## Conclusion
 
 The dashboard shows that the biggest segments are not always the most efficient ones. The 30-34 age group leads on both volume and cost, while campaign 1178 brings the most conversions at the highest cost each. The next step suggested by the data is testing how budget is split, rather than simply spending more.
+
+---
+
+## License
+
+The dashboard design and documentation are available under the [MIT License](LICENSE). The license does not cover `data.csv`, `data_corrected.csv` or the copy of that data inside the `.pbix` file, because the original source and license of the dataset are not recorded.
 
 ---
 
